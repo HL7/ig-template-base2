@@ -22,22 +22,18 @@
 
 <div data-fhir="generated">
   <p>{{site.data.stringsBase[lang]['ArtifactsIntro'] | escape_once}}</p>
-  <xsl:if test="$globals='Y'">
-    <a name="globals">
-      <xsl:value-of select="' '"/>
-    </a>
+  {% if site.data.info.globalsinartifacts == 'y' %}
+    <a name="globals"> </a>
     <h3>{{site.data.stringsBase[lang]['GlobalProfiles'] | escape_once}}</h3>
     {% assign globals = "globals-table-" | append: lang | append: ".xhtml" %}
     {% include {{globals}} %}
-  </xsl:if>
-  <xsl:if test="$termparams='Y'">
-    <a name="termparams">
-      <xsl:value-of select="' '"/>
-    </a>
+  {% endif %}
+  {% if site.data.info.termparamsinartifacts == 'y' %}
+    <a name="termparams"> </a>
     <h3>{{site.data.stringsBase[lang]['TermParameters'] | escape_once}}</h3>
     {% assign termparams = "expansion-params-" | append: lang | append: ".xhtml" %}
     {% include {{termparams}} %}
-  </xsl:if>
+  {% endif %}
 
   <a name="table"> </a>
   <h3>{{site.data.stringsBase[lang]['ArtifactsTable'] | escape_once}}</h3>

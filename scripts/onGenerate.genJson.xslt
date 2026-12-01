@@ -78,6 +78,16 @@
         <xsl:with-param name="property" select="'old-artifacts'"/>
       </xsl:call-template>
     </xsl:variable>
+    <xsl:variable name="globalsinartifacts">
+      <xsl:call-template name="getBoolean">
+        <xsl:with-param name="property" select="'globals-in-artifacts'"/>
+      </xsl:call-template>
+    </xsl:variable>
+    <xsl:variable name="termparamsinartifacts">
+      <xsl:call-template name="getBoolean">
+        <xsl:with-param name="property" select="'term-params-in-artifacts'"/>
+      </xsl:call-template>
+    </xsl:variable>
     <xsl:value-of select="concat('{&#xa;',
     '  &quot;releaselabel&quot;:&quot;', $releaselabel, '&quot;,&#xa;',
     '  &quot;copyrightyear&quot;:&quot;', $copyrightyear, '&quot;,&#xa;',
@@ -92,6 +102,8 @@
     '  &quot;fcpspec&quot;:&quot;', $fcp, '&quot;,&#xa;',
     '  &quot;togglechanges&quot;:&quot;', $togglechanges, '&quot;,&#xa;',
     '  &quot;oldartifacts&quot;:&quot;', $oldartifacts, '&quot;,&#xa;',
+    '  &quot;globalsinartifacts&quot;:&quot;', $globalsinartifacts, '&quot;,&#xa;',
+    '  &quot;termparamsinartifacts&quot;:&quot;', $termparamsinartifacts, '&quot;,&#xa;',
     '  &quot;fmm-definition&quot;:&quot;', $fmm, '&quot;&#xa;}')"/>
   </xsl:template>
 	<xsl:template name="getParameter">
