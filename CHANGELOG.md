@@ -43,6 +43,7 @@ Changes that may affect implementation guide authors. Template-internal clean-up
 - Heading levels, broken HTML and several accessibility issues were corrected across layouts.
 - The validation outcome file no longer ends with an empty entry that the publisher could not read.
 - Text replacement during the build now uses UTF-8, which fixes character problems on Windows.
+- Measure population descriptions written in markdown no longer produce invalid XHTML (a paragraph nested in a paragraph).
 
 ### For template authors
 
