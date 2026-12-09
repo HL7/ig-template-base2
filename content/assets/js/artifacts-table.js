@@ -29,11 +29,11 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   // The artifact page comes from the IG (implementationguide-page): only ever a page in the IG, never a
   // url with a scheme such as javascript: (AUTHOR-RULES.md rules 19 and 21 - the publisher cannot check
-  // the html this script builds)
+  // the html this script builds). The pattern has no / \ : or %, so a path or a scheme can't get through;
+  // a resource id may contain '..', so that isn't refused as it is in datasets.js
   function artifactPageUrl(u){
     var page = String(u == null ? '' : u);
-    if (!/^[A-Za-z0-9][A-Za-z0-9_.-]*\.html?$/.test(page) || page.indexOf('..') !== -1) return null;
-    return page;
+    return /^[A-Za-z0-9][A-Za-z0-9_.-]*\.html?$/.test(page) ? page : null;
   }
   function regexEscape(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
   function buildSearchPattern(values){ return values.length ? '^(' + values.map(regexEscape).join('|') + ')$' : ''; }

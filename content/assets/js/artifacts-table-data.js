@@ -43,7 +43,7 @@ window.artifactsTableData = {
   html into the page, where HTMLInspector doesn't see it, and kramdown makes active html from plain markdown)
 {%- endcomment -%}
 {%- assign descHtml = groupingStrings[descKey] | escape -%}
-{%- if descHtml == '' -%}
+{%- if descHtml == nil or descHtml == '' -%}
   {%- assign gHtml = site.data.fhir.ig.artifactDescriptionsHtml.groupings[r.groupingId] -%}
   {%- assign descHtml = gHtml[lang] | default: gHtml.src -%}
 {%- endif -%}
