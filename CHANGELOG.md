@@ -44,6 +44,7 @@ Changes that may affect implementation guide authors. Template-internal clean-up
 - Heading levels, broken HTML and several accessibility issues were corrected across layouts.
 - The validation outcome file no longer ends with an empty entry that the publisher could not read.
 - Text replacement during the build now uses UTF-8, which fixes character problems on Windows.
+- Relative links in larger Mermaid diagrams no longer end at `about:blank#blocked` in Chrome. The template made them absolute while the diagram's frame was still loading, which Chrome ignored, so they did not work in sandbox mode as the Mermaid entry above says.
 
 ### For template authors
 
