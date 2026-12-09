@@ -33,6 +33,7 @@ Changes that may affect implementation guide authors. Template-internal clean-up
 
 ### Fixes
 
+- **AI-friendly view:** The resource's JSON on `{type}-{id}.ai.html` is now escaped, in a `pre`, instead of in a CDATA section. An html page has no CDATA sections: browsers read the JSON's markup (e.g. its narrative) as html, and the IG Publisher's html check couldn't read some of these pages.
 - Links to an anchor inside another tab now switch to that tab, including links within the same page.
 - The language redirect now works for browsers whose preferred language is not English.
 - Language messages now appear on all markdown pages.
@@ -48,3 +49,4 @@ Changes that may affect implementation guide authors. Template-internal clean-up
 
 - `AUTHOR-RULES.md` describes the rules for templates on the trusted list and for child templates that build on them.
 - The translation files are now checked and must not contain a DOCTYPE or entity declarations.
+- The template no longer has a `config` folder or a Jekyll `_config.yml`: the IG Publisher gives Jekyll its own configuration, with the same kramdown settings, and ignores a template's `_config.yml` (the QA says so).

@@ -10,9 +10,7 @@
   
   {% assign localPath = "{{[type]}}" | append: "/" | append: "{{[id]}}" %}
   {% unless site.data.resources[localPath].container.id %}
-<![CDATA[
-  {% include {{[type]}}-{{[id]}}.json %}
-]]>
+<pre>{% include {{[type]}}-{{[id]}}.escaped.json %}</pre>
   {% endunless %}
 
   {% include fragment-notes.html type='{{[type]}}' id='{{[id]}}' lang="{{[lang]}}" %}
