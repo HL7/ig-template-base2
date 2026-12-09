@@ -12,8 +12,8 @@
     
     {% if dynamicvalue.expression.language.startsWith('text/cql') %}
     {% assign logicDefAnchor = '#' + include.library.first().replaceMatches('.*/Library/', '').lower().replace(' ', '-')
-    + '-' + dynamicvalue.expression.expression.lower().replace(' ', '-') %}
-    <em>Logic Definition</em>: <a href="{{logicDefAnchor}}">{{dynamicvalue.expression.expression}}</a>
+    + '-' + dynamicvalue.expression.expression.lower().replace(' ', '-').replace('+', '-plus') %}
+    <em>Logic Definition</em>: <a href="{{logicDefAnchor.escape('html')}}">{{dynamicvalue.expression.expression}}</a>
     {% endif %}
     {% endif %}
   </td>

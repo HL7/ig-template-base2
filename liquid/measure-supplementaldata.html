@@ -6,8 +6,8 @@
 {% for supplementalDataGuidance in include.measure.extension.where(url = 'http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-supplementalDataGuidance' or url = 'http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-supplementalDataGuidance') %}
   {% if supplementalDataGuidance.extension.where(url = 'guidance').exists() %}
     {% if supplementalDataGuidance.extension.where(url = 'usage').exists() %}
-    {% assign gusage = supplementalDataGuidance.extension.where(url = 'usage').first().value %}
-    {% assign gheader = iif(gusage.text.exists(), gusage.text, iif(gusage.coding.first().display.exists(), gusage.coding.first().display, gusage.coding.first().code)) + ' Guidance' %}
+    {% assign glabel = iif(supplementalDataGuidance.extension.where(url = 'usage').first().value.text.exists(), supplementalDataGuidance.extension.where(url = 'usage').first().value.text, iif(supplementalDataGuidance.extension.where(url = 'usage').first().value.coding.first().display.exists(), supplementalDataGuidance.extension.where(url = 'usage').first().value.coding.first().display, supplementalDataGuidance.extension.where(url = 'usage').first().value.coding.first().code)) %}
+    {% assign gheader = iif(glabel.endsWith('Guidance'), glabel, glabel + ' Guidance') %}
     {% else %}
     {% assign gheader = 'Supplemental Data Guidance' %}
     {% endif %}
@@ -40,7 +40,7 @@
     {% if sde.usage.exists() %}
       {% for usage in sde.usage %}
         {% if usage.coding.first().display.exists() %}
-          <em>Usage Code</em>: {{usage.coding.first().display}}
+          <em>Usage Code</em>: {{usage.coding.first().display.escape('html')}}
         {% else %}
           <em>Usage Code</em>: {{usage}}
         {% endif %}
@@ -48,14 +48,15 @@
       {% endfor %}
     {% endif %}
     {% if sde.description.exists() %}
-      <em>Description</em>: {{sde.description}}
+      <em>Description</em>:
+      <div class="tab-one">{{sde.description.toString() || markdownify}}</div>
     {% endif %}
     {% if sde.criteria.exists() %}
       {% if sde.criteria.language.startsWith('text/cql') and sde.criteria.expression.exists() %}
         <br />
         {% if include.measure.library.exists() and include.measure.contained.where(id.contains('effective-data-requirements')).exists() %}
-          {% assign logicDefAnchor = '#' + include.measure.library.first().replaceMatches('.*/Library/', '').lower().replace(' ', '-') + '-' + sde.criteria.expression.lower().replace(' ', '-') %}
-          <em>Logic Definition</em>: <a href="{{logicDefAnchor}}">{{sde.criteria.expression}}</a> 
+          {% assign logicDefAnchor = '#' + include.measure.library.first().replaceMatches('.*/Library/', '').lower().replace(' ', '-') + '-' + sde.criteria.expression.lower().replace(' ', '-').replace('+', '-plus') %}
+          <em>Logic Definition</em>: <a href="{{logicDefAnchor.escape('html')}}">{{sde.criteria.expression}}</a> 
         {% else %}
           <em>Logic Definition</em>: {{sde.criteria.expression}}
         {% endif %}
