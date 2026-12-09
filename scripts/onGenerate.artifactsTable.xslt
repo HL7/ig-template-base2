@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   - Produces _data/artifactsTable.json: a flat array of artifact rows with all
-  - per-row translations baked in. Consumed by includes/fragment-artifacts-table.html.
+  - per-row title translations baked in. Consumed by content/assets/js/artifacts-table-data.js
+  - and includes/fragment-artifacts-table.html.
   - Each row: { groupingPos, groupingId, groupingName, type, id, url, ref,
-  -            title: { src, <lang>... }, description: { src, <lang>... } }
+  -            title: { src, <lang>... } }
   - "title" comes from ImplementationGuide.definition.resource.name, which the
   - IG publisher populates from the resource's title (falling back to its name).
+  - Descriptions are not here: the artifacts table uses the html the IG publisher
+  - renders for them (AUTHOR-RULES.md rule 21).
   -->
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:f="http://hl7.org/fhir" exclude-result-prefixes="f">
   <xsl:output method="text" encoding="UTF-8"/>
@@ -29,18 +32,8 @@
       <xsl:call-template name="js-escape"><xsl:with-param name="s" select="$gid"/></xsl:call-template>
       <xsl:text>","groupingName":"</xsl:text>
       <xsl:call-template name="js-escape"><xsl:with-param name="s" select="$grouping/@name"/></xsl:call-template>
-      <xsl:text>","groupingDescription":{"src":"</xsl:text>
-      <xsl:call-template name="js-escape"><xsl:with-param name="s" select="$grouping/f:description/@value"/></xsl:call-template>
-      <xsl:text>"</xsl:text>
-      <xsl:for-each select="$grouping/f:description/f:extension[@url='http://hl7.org/fhir/StructureDefinition/translation']">
-        <xsl:text>,"</xsl:text>
-        <xsl:value-of select="f:extension[@url='lang']/f:valueCode/@value"/>
-        <xsl:text>":"</xsl:text>
-        <xsl:call-template name="js-escape"><xsl:with-param name="s" select="f:extension[@url='content']/f:valueString/@value"/></xsl:call-template>
-        <xsl:text>"</xsl:text>
-      </xsl:for-each>
-      <xsl:text>},"type":"</xsl:text>
-      <xsl:value-of select="substring-before(f:reference/f:reference/@value, '/')"/>
+      <xsl:text>","type":"</xsl:text>
+      <xsl:call-template name="js-escape"><xsl:with-param name="s" select="substring-before(f:reference/f:reference/@value, '/')"/></xsl:call-template>
       <xsl:text>","id":"</xsl:text>
       <xsl:call-template name="js-escape"><xsl:with-param name="s" select="substring-after(f:reference/f:reference/@value, '/')"/></xsl:call-template>
       <xsl:text>","url":"</xsl:text>
@@ -52,17 +45,7 @@
       <xsl:text>"</xsl:text>
       <xsl:for-each select="f:name/f:extension[@url='http://hl7.org/fhir/StructureDefinition/translation']">
         <xsl:text>,"</xsl:text>
-        <xsl:value-of select="f:extension[@url='lang']/f:valueCode/@value"/>
-        <xsl:text>":"</xsl:text>
-        <xsl:call-template name="js-escape"><xsl:with-param name="s" select="f:extension[@url='content']/f:valueString/@value"/></xsl:call-template>
-        <xsl:text>"</xsl:text>
-      </xsl:for-each>
-      <xsl:text>},"description":{"src":"</xsl:text>
-      <xsl:call-template name="js-escape"><xsl:with-param name="s" select="f:description/@value"/></xsl:call-template>
-      <xsl:text>"</xsl:text>
-      <xsl:for-each select="f:description/f:extension[@url='http://hl7.org/fhir/StructureDefinition/translation']">
-        <xsl:text>,"</xsl:text>
-        <xsl:value-of select="f:extension[@url='lang']/f:valueCode/@value"/>
+        <xsl:call-template name="js-escape"><xsl:with-param name="s" select="f:extension[@url='lang']/f:valueCode/@value"/></xsl:call-template>
         <xsl:text>":"</xsl:text>
         <xsl:call-template name="js-escape"><xsl:with-param name="s" select="f:extension[@url='content']/f:valueString/@value"/></xsl:call-template>
         <xsl:text>"</xsl:text>

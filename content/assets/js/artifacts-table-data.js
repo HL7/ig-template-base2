@@ -43,7 +43,7 @@ window.artifactsTableData = {
   html into the page, where HTMLInspector doesn't see it, and kramdown makes active html from plain markdown)
 {%- endcomment -%}
 {%- assign descHtml = groupingStrings[descKey] | escape -%}
-{%- if descHtml == nil or descHtml == '' -%}
+{%- if descHtml == '' -%}
   {%- assign gHtml = site.data.fhir.ig.artifactDescriptionsHtml.groupings[r.groupingId] -%}
   {%- assign descHtml = gHtml[lang] | default: gHtml.src -%}
 {%- endif -%}
@@ -62,7 +62,7 @@ window.artifactsTableData = {
 {%- if rid == '' -%}{%- assign rid = r.ref | split: "/" | last -%}{%- endif -%}
 {%- comment -%}
   Prefer the resource's own description -- the same field the resource pages render -- so the table
-  cannot drift from them; fall back to the IG-level description the XSLT scraped.
+  cannot drift from them; fall back to the description in the IG's own definition.
   descriptionlang is indexed with the Liquid variable lang, unlike the layouts, which index it with
   the publisher's per-language placeholder: those are rendered once per language, whereas this file
   emits every language in a single pass.
