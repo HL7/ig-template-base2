@@ -8,6 +8,8 @@ Changes that may affect implementation guide authors. Template-internal clean-up
 
 - **Artifacts page:** An artifact's title is only a link when its page is a page in the implementation guide. Any other value (e.g. a `javascript:` URL) is shown as text without a link.
 - **Language redirect:** A redirect page with no languages now says so in the browser console instead of doing nothing silently. This happens when the page was built by an IG Publisher older than 3.0.10.
+- **Mermaid:** Relative links in larger Mermaid diagrams no longer end at `about:blank#blocked` in Chrome. The template made them absolute while the diagram's frame was still loading, which Chrome ignored, so they did not work in sandbox mode as the Mermaid entry under 1.0.0 says.
+- **Search form:** The search form's footer is now marked as the footer (`igtool="footer"`), so the IG Publisher's QA no longer reports that the page has none.
 
 ### For template authors
 
@@ -71,7 +73,6 @@ Changes that may affect implementation guide authors. Template-internal clean-up
 - Heading levels, broken HTML and several accessibility issues were corrected across layouts.
 - The validation outcome file no longer ends with an empty entry that the publisher could not read.
 - Text replacement during the build now uses UTF-8, which fixes character problems on Windows.
-- Relative links in larger Mermaid diagrams no longer end at `about:blank#blocked` in Chrome. The template made them absolute while the diagram's frame was still loading, which Chrome ignored, so they did not work in sandbox mode as the Mermaid entry above says.
 
 ### For template authors
 
