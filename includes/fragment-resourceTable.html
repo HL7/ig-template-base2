@@ -9,9 +9,9 @@
       <td style="text-align: right;border-left-style: hidden" title="{{site.data.stringsBase[include.lang]['HighlightChangesHelp'] | escape_once}}">
         <span id="toggle-change-display"><label style="margin:0;font-weight:normal" for="showChanges">{{site.data.stringsBase[include.lang]['HighlightChanges'] | escape_once}}</label>
   {% if site.data.info.togglechanges == 'y' %}
-        <input style="margin:0" type="checkbox" id="showChanges" checked="checked" onchange="toggleChanges()"/>
+        <input style="margin:0" type="checkbox" id="showChanges" checked="checked"/>
   {% else %}
-        <input style="margin:0" type="checkbox" id="showChanges" onchange="toggleChanges()"/>
+        <input style="margin:0" type="checkbox" id="showChanges"/>
   {% endif %}
       </span>
       </td>
