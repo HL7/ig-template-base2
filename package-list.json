@@ -11,12 +11,20 @@
     "current" : true
   },
   {
+    "version" : "1.1.0",
+    "desc" : "Security updates for IG Publisher hardened release",
+    "path" : "http://fhir.org/templates/fhir2.base.template/1.0.0",
+    "status" : "release",
+    "sequence" : "Publications",
+    "current" : true,
+    "date" : "2026-12-09"
+  },
+  {
     "version" : "1.0.0",
     "desc" : "Many updates - stable version after security assessment of IG ecosystem",
     "path" : "http://fhir.org/templates/fhir2.base.template/1.0.0",
     "status" : "release",
     "sequence" : "Publications",
-    "current" : true,
     "date" : "2026-12-02"
   },
   {
