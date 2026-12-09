@@ -2,7 +2,35 @@
 
 Changes that may affect implementation guide authors. Template-internal clean-up is not listed.
 
-## Unreleased - changes since 0.1.0 (2025-07-06)
+## 1.1.1 (2026-12-09)
+
+### Fixes
+
+- **Artifacts page:** An artifact's title is only a link when its page is a page in the implementation guide. Any other value (e.g. a `javascript:` URL) is shown as text without a link.
+- **Language redirect:** A redirect page with no languages now says so in the browser console instead of doing nothing silently. This happens when the page was built by an IG Publisher older than 3.0.10.
+
+### For template authors
+
+- `artifactsTable.json` no longer has `description` or `groupingDescription`. The artifacts table uses the HTML the IG Publisher renders for descriptions (`descriptionHtml` in `site.data.resources`, `artifactDescriptionsHtml` in `site.data.fhir.ig`).
+
+## 1.1.0 (2026-12-09)
+
+### Changes that may need action
+
+- **IG Publisher 3.0.10 or later is required.** Pages load the publisher's `fhir-publisher-scripts.js`, and the artifact descriptions, the AI-friendly view and the language redirect use data that older publishers don't produce.
+
+### Fixes
+
+- **AI-friendly view:** The resource's JSON on `{type}-{id}.ai.html` is now escaped, in a `pre`, instead of in a CDATA section. An html page has no CDATA sections: browsers read the JSON's markup (e.g. its narrative) as html, and the IG Publisher's html check couldn't read some of these pages.
+- **Requirements tables:** Filtering by category now works for statements with more than one category. Previously the categories in a cell were read as a single value, so such statements matched no category filter.
+
+### For template authors
+
+- The template no longer has a `config` folder or a Jekyll `_config.yml`: the IG Publisher gives Jekyll its own configuration, with the same kramdown settings, and ignores a template's `_config.yml` (the QA says so).
+- Pages have no inline scripts or event handlers, and start with a content security policy on the ci-build. `AUTHOR-RULES.md` has new rules for JavaScript in the pages (rules 15 to 21).
+- `lang-redirects.js` reads the languages from `<body data-langs>`. The `langs` global variable is gone.
+
+## 1.0.0 (2026-12-02) - changes since 0.1.0 (2025-07-06)
 
 ### Changes that may need action
 
@@ -33,7 +61,6 @@ Changes that may affect implementation guide authors. Template-internal clean-up
 
 ### Fixes
 
-- **AI-friendly view:** The resource's JSON on `{type}-{id}.ai.html` is now escaped, in a `pre`, instead of in a CDATA section. An html page has no CDATA sections: browsers read the JSON's markup (e.g. its narrative) as html, and the IG Publisher's html check couldn't read some of these pages.
 - Links to an anchor inside another tab now switch to that tab, including links within the same page.
 - The language redirect now works for browsers whose preferred language is not English.
 - Language messages now appear on all markdown pages.
@@ -50,4 +77,3 @@ Changes that may affect implementation guide authors. Template-internal clean-up
 
 - `AUTHOR-RULES.md` describes the rules for templates on the trusted list and for child templates that build on them.
 - The translation files are now checked and must not contain a DOCTYPE or entity declarations.
-- The template no longer has a `config` folder or a Jekyll `_config.yml`: the IG Publisher gives Jekyll its own configuration, with the same kramdown settings, and ignores a template's `_config.yml` (the QA says so).
