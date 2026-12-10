@@ -7,7 +7,8 @@
     "onGenerate": "onGenerate",
     "onCheck": "onCheck"
   },
-  "template-parameters": ["copyrightyear", "excludelogbinaryformat", "excludejson", "excludemap", "excludettl", "excludexml", "fmm-definition", "globals-in-artifacts", "releaselabel", "shownav", "term-params-in-artifacts", "toggle-changes", "old-artifacts"],
+  "template-parameters": ["copyrightyear", "excludelogbinaryformat", "excludejson", "excludemap", "excludettl", "excludexml", "fmm-definition", "globals-in-artifacts", "releaselabel", "shownav", "term-params-in-artifacts", "toggle-changes", "old-artifacts", "requirements-category-vs"],
+  "_template-parameters-documentation": "requirements-category-vs doesn't appear in the template, but it's used in the requirements resource handling process, so it still needs to be listed",
   "_extraTemplates-documentation": "This array of objects identifies additional templates available for generation for different resource types",
   "extraTemplates": [
     {
