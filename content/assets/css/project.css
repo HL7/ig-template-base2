@@ -324,6 +324,10 @@ div.flaglist {
   background-color: var(--translation-background-color);
 }
 
+#flaglist a {
+  display: block;
+}
+
 img.flag {
   vertical-align: middle;
   border: 0;

@@ -4,6 +4,7 @@ Changes that may affect implementation guide authors. Template-internal clean-up
 
 ## Unreleased
 
+- **Language switcher:** The whole alternative-language row is clickable; clicking beside the language name switches language instead of only dismissing the menu.
 - **Translation notices:** The artifacts summary and table of contents no longer show a source-translation notice. Their interface is generated for the selected language; individual artifact and page titles still use available translations.
 
 - **Artifact table:** Column headings and text-filter labels use the page language, fixing English labels on translated artifact pages.
