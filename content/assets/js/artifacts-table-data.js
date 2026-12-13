@@ -27,7 +27,33 @@ window.artifactsTableData = {
       "headings":      {{ strings['Headings']          | default: 'Headings'             | jsonify }},
       "headingsFull":  {{ strings['HeadingsFull']      | default: 'Full'                 | jsonify }},
       "headingsTitle": {{ strings['HeadingsTitle']     | default: 'Title'                | jsonify }},
-      "headingsNone":  {{ strings['HeadingsNone']      | default: 'None'                 | jsonify }}
+      "headingsNone":  {{ strings['HeadingsNone']      | default: 'None'                 | jsonify }},
+      "removeFilter": {{ strings['RemoveFilter'] | default: 'Remove filter' | jsonify }}
+    },
+    "tableLanguage": {
+      "emptyTable": {{ strings['TableEmpty'] | default: 'No data available in table' | escape | jsonify }},
+      "info": {{ strings['TableInfo'] | default: 'Showing _START_ to _END_ of _TOTAL_ entries' | escape | jsonify }},
+      "infoEmpty": {{ strings['TableInfoEmpty'] | default: 'Showing 0 to 0 of 0 entries' | escape | jsonify }},
+      "infoFiltered": {{ strings['TableInfoFiltered'] | default: '(filtered from _MAX_ total entries)' | escape | jsonify }},
+      "lengthMenu": {{ strings['TableLengthMenu'] | default: '_MENU_ entries per page' | escape | jsonify }},
+      "zeroRecords": {{ strings['TableZeroRecords'] | default: 'No matching records found' | escape | jsonify }},
+      "paginate": {
+        "first": {{ strings['TableFirst'] | default: 'First' | escape | jsonify }},
+        "last": {{ strings['TableLast'] | default: 'Last' | escape | jsonify }},
+        "next": {{ strings['TableNext'] | default: 'Next' | escape | jsonify }},
+        "previous": {{ strings['TablePrevious'] | default: 'Previous' | escape | jsonify }}
+      },
+      "aria": {
+        "orderable": {{ strings['TableSort'] | default: 'Activate to sort' | escape | jsonify }},
+        "orderableReverse": {{ strings['TableSortReverse'] | default: 'Activate to invert sorting' | escape | jsonify }},
+        "orderableRemove": {{ strings['TableSortRemove'] | default: 'Activate to remove sorting' | escape | jsonify }},
+        "paginate": {
+          "first": {{ strings['TableFirst'] | default: 'First' | escape | jsonify }},
+          "last": {{ strings['TableLast'] | default: 'Last' | escape | jsonify }},
+          "next": {{ strings['TableNext'] | default: 'Next' | escape | jsonify }},
+          "previous": {{ strings['TablePrevious'] | default: 'Previous' | escape | jsonify }}
+        }
+      }
     },
     "groupDescriptions": {
 {%- assign seenGids = "|" -%}

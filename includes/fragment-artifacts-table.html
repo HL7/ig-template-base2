@@ -63,10 +63,10 @@
       <tr class="filters">
         <th></th>
         <th></th>
-        <th><input aria-label="Title Filter" type="text" data-col="n" placeholder="{{ searchVerb | escape_once }} {{ titleLabel | downcase | escape_once }}"/></th>
-        <th><input aria-label="Id Filter" type="text" data-col="i" placeholder="{{ searchVerb | escape_once }} {{ idLabel | downcase | escape_once }}"/></th>
+        <th><input aria-label="{{site.data.stringsBase[include.lang]['TitleFilter'] | default: 'Title filter' | escape_once}}" type="text" data-col="n" placeholder="{{ searchVerb | escape_once }} {{ titleLabel | downcase | escape_once }}"/></th>
+        <th><input aria-label="{{site.data.stringsBase[include.lang]['IdFilter'] | default: 'Id filter' | escape_once}}" type="text" data-col="i" placeholder="{{ searchVerb | escape_once }} {{ idLabel | downcase | escape_once }}"/></th>
         <th id="filterCellType"></th>
-        <th><input aria-label="Description Filter" type="text" data-col="d" placeholder="{{ searchVerb | escape_once }} {{ descLabel | downcase | escape_once }}"/></th>
+        <th><input aria-label="{{site.data.stringsBase[include.lang]['DescriptionFilter'] | default: 'Description filter' | escape_once}}" type="text" data-col="d" placeholder="{{ searchVerb | escape_once }} {{ descLabel | downcase | escape_once }}"/></th>
       </tr>
     </thead>
   </table>

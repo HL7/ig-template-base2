@@ -1,0 +1,326 @@
+# en -> cs
+msgid ""
+msgstr ""
+"Project-Id-Version: fhir2.base.template 1.1.1\n"
+"PO-Revision-Date: 2026-12-10 00:00+0100\n"
+"Last-Translator: Czech translation contributors\n"
+"Language-Team: Czech\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : (n >= 2 && n <= 4) ? 1 : 2;\n"
+
+#: ActorDefinitionName
+msgid "Requirements: Actor Definitions"
+msgstr "Požadavky: Definice aktérů"
+
+#: ActorDefinitionDesc
+msgid "The following artifacts define the types of individuals and/or systems that will interact as part of the use cases covered by this implementation guide."
+msgstr "Tyto artefakty definují typy osob a systémů, které se účastní případů užití popsaných v této implementační příručce."
+
+#: RequirementsName
+msgid "Requirements: Formal Requirements"
+msgstr "Požadavky: Formální požadavky"
+
+#: RequirementsDesc
+msgid "The following artifacts describe the specific requirements to be met by systems compliant with the implementation guide."
+msgstr "Tyto artefakty popisují konkrétní požadavky, které musí splňovat systémy v souladu s touto implementační příručkou."
+
+#: CapabilityStatementName
+msgid "Behavior: Capability Statements"
+msgstr "Chování: Prohlášení o schopnostech"
+
+#: CapabilityStatementDesc
+msgid "The following artifacts define the specific capabilities that different types of systems are expected to have in order to comply with this implementation guide.  Systems conforming to this implementation guide are expected to declare conformance to one or more of the following capability statements."
+msgstr "Tyto artefakty definují konkrétní schopnosti požadované od různých typů systémů pro dosažení souladu s touto implementační příručkou. Očekává se, že vyhovující systémy deklarují shodu s jedním nebo více z následujících prohlášení o schopnostech."
+
+#: OperationDefinitionName
+msgid "Behavior: Operation Definitions"
+msgstr "Chování: Definice operací"
+
+#: OperationDefinitionDesc
+msgid "These are custom operations that can be supported by and/or invoked by systems conforming to this implementation guide."
+msgstr "Vlastní operace, které mohou podporovat nebo volat systémy v souladu s touto implementační příručkou."
+
+#: EventDefinitionName
+msgid "Behavior: Event Definitions"
+msgstr "Chování: Definice událostí"
+
+#: EventDefinitionDesc
+msgid "Defines system and business occurrences that drive a need for data to flow from systems in this implementation guide."
+msgstr "Systémové a provozní události, které vyvolávají potřebu předávání dat mezi systémy popsanými v této implementační příručce."
+
+#: MessageDefinitionName
+msgid "Behavior: Message Definitions"
+msgstr "Chování: Definice zpráv"
+
+#: MessageDefinitionDesc
+msgid "These define the types of messages that can be sent and/or received by systems conforming to this implementation guide."
+msgstr "Typy zpráv, které mohou odesílat nebo přijímat systémy v souladu s touto implementační příručkou."
+
+#: SearchParameterName
+msgid "Behavior: Search Parameters"
+msgstr "Chování: Vyhledávací parametry"
+
+#: SearchParameterDesc
+msgid "These define the properties by which a RESTful server can be searched.  They can also be used for sorting and including related resources."
+msgstr "Vlastnosti, podle kterých lze vyhledávat na serveru REST. Lze je použít také k řazení a zahrnutí souvisejících zdrojů."
+
+#: SubscriptionTopicName
+msgid "Behavior: Subscription Topics"
+msgstr "Chování: Témata odběru"
+
+#: SubscriptionTopicDesc
+msgid "These define the types of information that can be subscribed to on systems conforming to this this implementation guide."
+msgstr "Typy informací, k jejichž odběru se lze přihlásit v systémech v souladu s touto implementační příručkou."
+
+#: ActivityDefinitionName
+msgid "Knowledge Artifacts: Activity Definitions"
+msgstr "Znalostní artefakty: Definice činností"
+
+#: ActivityDefinitionDesc
+msgid "These define activities that can be performed as part of content in this implementation guide."
+msgstr "Činnosti, které lze provádět v rámci obsahu této implementační příručky."
+
+#: PlanDefinitionName
+msgid "Knowledge Artifacts: Plan Definitions"
+msgstr "Znalostní artefakty: Definice plánů"
+
+#: PlanDefinitionDesc
+msgid "These define workflows, rules, strategies, or protocols as part of content in this implementation guide."
+msgstr "Pracovní postupy, pravidla, strategie a protokoly definované v této implementační příručce."
+
+#: MeasureName
+msgid "Knowledge Artifacts: Measure"
+msgstr "Znalostní artefakty: Ukazatele"
+
+#: MeasureDesc
+msgid "These define measures as part of content in this implementation guide."
+msgstr "Ukazatele definované v této implementační příručce."
+
+#: LibraryName
+msgid "Knowledge Artifacts: Libraries"
+msgstr "Znalostní artefakty: Knihovny"
+
+#: LibraryDesc
+msgid "These define logic, asset collections and other libraries as part of content in this implementation guide."
+msgstr "Logika, kolekce podkladů a další knihovny definované v této implementační příručce."
+
+#: EvidenceName
+msgid "Knowledge Artifacts: Evidence"
+msgstr "Znalostní artefakty: Důkazy"
+
+#: EvidenceDesc
+msgid "Indicates research or other information that justifies or support the information exchange defined in this implemetnation guide"
+msgstr "Výzkumné a další informace, které odůvodňují nebo podporují výměnu informací definovanou v této implementační příručce."
+
+#: EvidenceVariableName
+msgid "Knowledge Artifacts: Evidence Variables"
+msgstr "Znalostní artefakty: Proměnné důkazů"
+
+#: EvidenceVariableDesc
+msgid "Components of the research that justify or support the information exchange defined in this implementation guide"
+msgstr "Součásti výzkumu, které odůvodňují nebo podporují výměnu informací definovanou v této implementační příručce."
+
+#: CitationName
+msgid "Knowledge Artifacts: Citations"
+msgstr "Znalostní artefakty: Citace"
+
+#: CitationDesc
+msgid "Supports referencing artifacts defined in this implementation guide."
+msgstr "Podpora odkazování na artefakty definované v této implementační příručce."
+
+#: ResourceName
+msgid "Structures: Additional Resources"
+msgstr "Struktury: Doplňkové zdroje"
+
+#: ResourceDesc
+msgid "'Additional' resources that are not yet published in the FHIR core specification."
+msgstr "Doplňkové zdroje, které dosud nebyly publikovány v základní specifikaci FHIR."
+
+#: GraphDefinitionName
+msgid "Structures: Graph Definitions"
+msgstr "Struktury: Definice grafů"
+
+#: GraphDefinitionDesc
+msgid "These define collections of interrelated resources that are useful to pass around as a group."
+msgstr "Kolekce vzájemně souvisejících zdrojů, které je vhodné předávat jako celek."
+
+#: LogicalModelName
+msgid "Structures: Logical Models"
+msgstr "Struktury: Logické modely"
+
+#: LogicalModelDesc
+msgid "These define data models that represent the domain covered by this implementation guide in more business-friendly terms than the underlying FHIR resources."
+msgstr "Datové modely, které popisují oblast této implementační příručky způsobem srozumitelnějším pro věcné odborníky než podkladové zdroje FHIR."
+
+#: QuestionnaireName
+msgid "Structures: Questionnaires"
+msgstr "Struktury: Dotazníky"
+
+#: QuestionnaireDesc
+msgid "These define forms used by systems conforming to this implementation guide to capture or expose data to end users."
+msgstr "Formuláře, které systémy v souladu s touto implementační příručkou používají ke sběru nebo zobrazení dat koncovým uživatelům."
+
+#: AbstractProfileName
+msgid "Structures: Abstract Profiles"
+msgstr "Struktury: Abstraktní profily"
+
+#: AbstractProfileDesc
+msgid "These are profiles on resources or data types that describe patterns used by other profiles but cannot be instantiated directly.  I.e. instances can conform to profiles *based* on these abstract profiles, but do not declare conformance to the abstract profiles themselves."
+msgstr "Profily zdrojů nebo datových typů, které popisují vzory využívané jinými profily, ale nelze je přímo instancovat. Instance mohou odpovídat profilům odvozeným od těchto abstraktních profilů, ale nedeklarují shodu se samotnými abstraktními profily."
+
+#: ResourceProfileName
+msgid "Structures: Resource Profiles"
+msgstr "Struktury: Profily zdrojů"
+
+#: ResourceProfileDesc
+msgid "These define constraints on FHIR resources for systems conforming to this implementation guide."
+msgstr "Omezení zdrojů FHIR pro systémy v souladu s touto implementační příručkou."
+
+#: DataTypeName
+msgid "Structures: Data Type Profiles"
+msgstr "Struktury: Profily datových typů"
+
+#: DataTypeDesc
+msgctxt "DataTypeDesc"
+msgid "These define constraints on FHIR data types for systems conforming to this implementation guide."
+msgstr "Omezení datových typů FHIR pro systémy v souladu s touto implementační příručkou."
+
+#: ExtensionName
+msgid "Structures: Extension Definitions"
+msgstr "Struktury: Definice rozšíření"
+
+#: ExtensionDesc
+msgctxt "ExtensionDesc"
+msgid "These define constraints on FHIR data types for systems conforming to this implementation guide."
+msgstr "Omezení datových typů FHIR pro systémy v souladu s touto implementační příručkou."
+
+#: ValueSetName
+msgid "Terminology: Value Sets"
+msgstr "Terminologie: Sady hodnot"
+
+#: ValueSetDesc
+msgid "These define sets of codes used by systems conforming to this implementation guide."
+msgstr "Sady kódů používané systémy v souladu s touto implementační příručkou."
+
+#: CodeSystemName
+msgid "Terminology: Code Systems"
+msgstr "Terminologie: Kódové systémy"
+
+#: CodeSystemDesc
+msgid "These define new code systems used by systems conforming to this implementation guide."
+msgstr "Nové kódové systémy používané systémy v souladu s touto implementační příručkou."
+
+#: NamingSystemName
+msgid "Terminology: Naming Systems"
+msgstr "Terminologie: Systémy pojmenování"
+
+#: NamingSystemDesc
+msgid "These define identifier and/or code system identities used by systems conforming to this implementation guide."
+msgstr "Identity identifikátorových nebo kódových systémů používaných systémy v souladu s touto implementační příručkou."
+
+#: TerminologyCapName
+msgid "Terminology: Terminology Capabilities"
+msgstr "Terminologie: Terminologické schopnosti"
+
+#: TerminologyCapDesc
+msgid "Parameters that define the expansion of value sets used within the implementation guide."
+msgstr "Parametry, které definují expanzi sad hodnot používaných v této implementační příručce."
+
+#: StructureMapName
+msgid "Terminology: Structure Maps"
+msgstr "Terminologie: Mapování struktur"
+
+#: StructureMapDesc
+msgid "These define transformations to convert between data structures used by systems conforming to this implementation guide."
+msgstr "Transformace mezi datovými strukturami používanými systémy v souladu s touto implementační příručkou."
+
+#: ConceptMapName
+msgid "Terminology: Concept Maps"
+msgstr "Terminologie: Mapování pojmů"
+
+#: ConceptMapDesc
+msgid "These define transformations to convert between codes by systems conforming with this implementation guide."
+msgstr "Transformace mezi kódy používanými systémy v souladu s touto implementační příručkou."
+
+#: TestPlanName
+msgid "Testing Artifacts: TestPlans"
+msgstr "Testovací artefakty: Testovací plány"
+
+#: TestPlanDesc
+msgid "These test plans are available to verify test coverage for this implementation guide."
+msgstr "Testovací plány pro ověření pokrytí testy v této implementační příručce."
+
+#: TestScriptName
+msgid "Testing Artifacts: TestScripts"
+msgstr "Testovací artefakty: Testovací skripty"
+
+#: TestScriptDesc
+msgid "These test definitions are available to FHIR test engines to verify systems are conforming to this implementation guide."
+msgstr "Definice testů pro testovací nástroje FHIR k ověření souladu systémů s touto implementační příručkou."
+
+#: ConditionDefinitionName
+msgid "Clinical: Condition Definitions"
+msgstr "Klinické artefakty: Definice stavů"
+
+#: ConditionDefinitionDesc
+msgid "Formal descriptions of conditions and symptoms relevant to the use of this implementation guide."
+msgstr "Formální popisy zdravotních stavů a příznaků relevantních pro použití této implementační příručky."
+
+#: ObservationDefinitionName
+msgid "Clinical: Observation Definitions"
+msgstr "Klinické artefakty: Definice pozorování"
+
+#: ObservationDefinitionDesc
+msgid "Formal descriptions of types of observations relevant to the use of this implementation guide."
+msgstr "Formální popisy typů pozorování relevantních pro použití této implementační příručky."
+
+#: SpecimenDefinitionName
+msgid "Clinical: Specimen Definitions"
+msgstr "Klinické artefakty: Definice vzorků"
+
+#: SpecimenDefinitionDesc
+msgid "Formal descriptions of the types of specimens relevant to the use of this implementation guide."
+msgstr "Formální popisy typů vzorků relevantních pro použití této implementační příručky."
+
+#: ChargeItemDefinitionName
+msgid "Clinical: Charge Item Definitions"
+msgstr "Klinické artefakty: Definice účtovaných položek"
+
+#: ChargeItemDefinitionDesc
+msgid "Definitions of chargeable costs relevant to the use of this implementation guide."
+msgstr "Definice účtovaných nákladů relevantních pro použití této implementační příručky."
+
+#: ExampleScenarioName
+msgid "Example: Example Scenarios"
+msgstr "Příklady: Ukázkové scénáře"
+
+#: ExampleScenarioDesc
+msgid "These define groups of interrelated examples that demonstrate one or more of the workflows supported by this implementation guide."
+msgstr "Skupiny vzájemně souvisejících příkladů, které ilustrují jeden nebo více pracovních postupů podporovaných touto implementační příručkou."
+
+#: ExampleName
+msgid "Example: Example Instances"
+msgstr "Příklady: Ukázkové instance"
+
+#: ExampleDesc
+msgid "These are example instances that show what data produced and consumed by systems conforming with this implementation guide might look like."
+msgstr "Ukázkové instance znázorňující podobu dat vytvářených a přijímaných systémy v souladu s touto implementační příručkou."
+
+#: ExampleSupportingName
+msgid "Example: Example Supporting Instances"
+msgstr "Příklady: Podpůrné instance"
+
+#: ExampleSupportingDesc
+msgid "These are example instances that are not governed by this implementation guide, but which are necessary to support other examples defined in the IG."
+msgstr "Ukázkové instance, které nejsou upraveny touto implementační příručkou, ale jsou nezbytné pro další příklady v ní definované."
+
+#: OtherName
+msgid "Other"
+msgstr "Ostatní"
+
+#: OtherDesc
+msgid "These are resources that are used within this implementation guide that do not fit into one of the other categories."
+msgstr "Zdroje používané v této implementační příručce, které nespadají do žádné z ostatních kategorií."

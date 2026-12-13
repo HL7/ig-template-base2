@@ -7,15 +7,19 @@
 {% assign arrowoffset = 133 %}
 {% endif %}
 {% assign currlang = site.data.languages.langs | find: 'code', include.lang %}
+{% assign currBaseLang = include.lang | split: '-' | first %}
+{% assign currLangName = currlang.display | default: site.data.languageNames[include.lang] | default: site.data.languageNames[currBaseLang] | default: include.lang %}
 <div style="float: var(--ig-right);padding: 8px 0px;" id="language">
   <div id="select_flg" class="flaglist" style="background-image: url({{site.data.info.assets | escape}}assets/images/icon_arrow_down.png);background-position: {{arrowoffset | escape}}px 3px;">
-    <div>{% unless site.data.info.excludeflags=='Y' %}<img class="flag" alt="{{site.data.stringsBase[include.lang]['CountryFlag'] | escape_once}} English" src="{{site.data.info.assets | escape}}assets/images/lang-{{include.lang | escape}}.png"/>{% endunless %}{{currlang.display | escape}}</div>
+    <div>{% unless site.data.info.excludeflags=='Y' %}<img class="flag" alt="{{site.data.stringsBase[include.lang]['CountryFlag'] | escape_once}} {{currLangName | escape}}" src="{{site.data.info.assets | escape}}assets/images/lang-{{include.lang | escape}}.png"/>{% endunless %}{{currLangName | escape}}</div>
   </div>
-  <div style="float: var(--ig-right); margin: 2px 0px; padding: 1px 0;color: var(--btn-text-color);font-size:12px">Language:</div>
+  <div style="float: var(--ig-right); margin: 2px 0px; padding: 1px 0;color: var(--btn-text-color);font-size:12px">{{site.data.stringsBase[include.lang]['Language'] | escape_once}}:</div>
  	<div id="flaglist" class="flaglist" style="display: none;position: absolute;{{langside | escape}}: 0;z-index: 100;background-image: url({{site.data.info.assets | escape}}assets/images/icon_arrow_up.png);background-position: {{arrowoffset | escape}}px 3px;">
-    <div>{% unless site.data.info.excludeflags=='Y' %}<img class="flag" alt="{{site.data.stringsBase[include.lang]['CountryFlag'] | escape_once}} {{include.lang | escape}}" src="{{site.data.info.assets | escape}}assets/images/lang-{{include.lang | escape}}.png"/>{% endunless %}{{currlang.display | escape}}</div>
+    <div>{% unless site.data.info.excludeflags=='Y' %}<img class="flag" alt="{{site.data.stringsBase[include.lang]['CountryFlag'] | escape_once}} {{currLangName | escape}}" src="{{site.data.info.assets | escape}}assets/images/lang-{{include.lang | escape}}.png"/>{% endunless %}{{currLangName | escape}}</div>
 {% for alang in site.data.languages.langs %}{% if alang.code != include.lang %}
-    <div><a href="../{{alang.code | escape}}/{{page.name | escape}}">{% unless site.data.info.excludeflags=='Y' %}<img class="flag" src="{{site.data.info.assets | escape}}assets/images/lang-{{alang.code | escape}}.png" alt="{{site.data.stringsBase[include.lang]['CountryFlag'] | escape_once}} {{alang.code | escape}}"/>{% endunless %}{{alang.display | escape}}</a></div>
+{% assign otherBaseLang = alang.code | split: '-' | first %}
+{% assign otherLangName = alang.display | default: site.data.languageNames[alang.code] | default: site.data.languageNames[otherBaseLang] | default: alang.code %}
+    <div><a href="../{{alang.code | escape}}/{{page.name | escape}}">{% unless site.data.info.excludeflags=='Y' %}<img class="flag" src="{{site.data.info.assets | escape}}assets/images/lang-{{alang.code | escape}}.png" alt="{{site.data.stringsBase[include.lang]['CountryFlag'] | escape_once}} {{otherLangName | escape}}"/>{% endunless %}{{otherLangName | escape}}</a></div>
 {% endif %}{% endfor %}
   </div>
 </div>
