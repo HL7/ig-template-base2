@@ -4,6 +4,7 @@ Changes that may affect implementation guide authors. Template-internal clean-up
 
 ## Unreleased
 
+- **Artifact table:** Column headings and text-filter labels use the page language, fixing English labels on translated artifact pages.
 - **Czech:** Added Czech template and artifact-group translations (`cs`) and a Czech language flag. The README describes how to enable Czech in an IG and maintain the catalogs.
 - **Language names:** The language switcher uses the publisher's display name, falling back to the language code when no display name is supplied.
 - **Localized controls:** Artifact table pagination, result counts, sorting hints and filter accessibility labels now use template translations. Added the missing accessible-mode labels, translated the language-switcher caption and search prompt, and localized the dataset browser's messages and JSON toggle. Languages without translations for the new keys use English.
