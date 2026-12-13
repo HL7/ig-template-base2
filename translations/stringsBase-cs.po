@@ -393,7 +393,7 @@ msgstr "Obsah"
 
 #: QAReport
 msgid "QA Report"
-msgstr "Zpráva o kontrole kvality"
+msgstr "QA Report"
 
 #: Actors
 msgid "Actors"
