@@ -1,3 +1,48 @@
+---
+---
+// Per-language text, serialized as data by Jekyll (AUTHOR-RULES.md rule 20).
+const datasetStrings = {
+{%- assign codes = site.data.languages.langs | map: 'code' -%}
+{%- if codes == nil or codes.size == 0 -%}
+  {%- assign defLang = site.data.languages.defLang | default: 'en' -%}
+  {%- assign codes = defLang | split: ',' -%}
+{%- endif -%}
+{%- for lang in codes -%}
+  {%- assign strings = site.data.stringsBase[lang] | default: site.data.stringsBase.en -%}
+  {{ lang | jsonify }}: {
+    "DatasetIndexNotLoaded": {{ strings['DatasetIndexNotLoaded'] | default: "Index not loaded" | jsonify }},
+    "DatasetFound": {{ strings['DatasetFound'] | default: "(%COUNT% found)" | jsonify }},
+    "DatasetNoMatches": {{ strings['DatasetNoMatches'] | default: "No content found matching your criteria" | jsonify }},
+    "DatasetShowing": {{ strings['DatasetShowing'] | default: "Showing first %LIMIT% of %COUNT% results" | jsonify }},
+    "Show": {{ strings['Show'] | default: "Show" | jsonify }},
+    "Hide": {{ strings['Hide'] | default: "Hide" | jsonify }},
+    "DatasetNoNarrative": {{ strings['DatasetNoNarrative'] | default: "No narrative available" | jsonify }},
+    "DatasetNoId": {{ strings['DatasetNoId'] | default: "No resource ID specified" | jsonify }},
+    "DatasetNoData": {{ strings['DatasetNoData'] | default: "Data not found. Make sure the data JS file is in the same folder." | jsonify }},
+    "DatasetNotFound": {{ strings['DatasetNotFound'] | default: "Resource \"%ID%\" not found" | jsonify }},
+    "DatasetDetails": {{ strings['DatasetDetails'] | default: "%NAME% - %TYPE% Details" | jsonify }},
+    "ResourceModel": {{ strings['ResourceModel'] | default: "Resource" | jsonify }},
+    "Raw": {{ strings['Raw'] | default: "Raw %FMT%" | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+};
+
+function datasetText(key, replacements = {}) {
+  const lang = document.documentElement.lang || 'en';
+  const strings = datasetStrings[lang] || datasetStrings[lang.split('-')[0]] || datasetStrings.en || {};
+  const text = strings[key] || key;
+  // Replace only tokens in the original message, never tokens introduced by a value.
+  return text.replace(/%([A-Z]+)%/g, (token, name) =>
+    Object.prototype.hasOwnProperty.call(replacements, name) ? String(replacements[name]) : token);
+}
+
+function datasetMessage(container, className, key, replacements) {
+  const message = document.createElement('div');
+  message.className = className;
+  message.textContent = datasetText(key, replacements);
+  container.replaceChildren(message);
+}
+
 // ========================================
 // Generic Resource Browser
 // ========================================
@@ -104,7 +149,7 @@ function performSearch(params) {
   const searchTime = document.getElementById('searchTime');
 
   if (!indexData) {
-    resultsBody.innerHTML = '<div class="error">Index not loaded</div>';
+    datasetMessage(resultsBody, 'error', 'DatasetIndexNotLoaded');
     return;
   }
 
@@ -120,11 +165,11 @@ function performSearch(params) {
 
   const elapsed = (performance.now() - startTime).toFixed(1);
   
-  totalCount.textContent = `(${matches.length} found)`;
+  totalCount.textContent = datasetText('DatasetFound', {COUNT: matches.length});
   searchTime.textContent = `${elapsed}ms`;
 
   if (matches.length === 0) {
-    resultsBody.innerHTML = '<div class="empty-state">No content found matching your criteria</div>';
+    datasetMessage(resultsBody, 'empty-state', 'DatasetNoMatches');
     return;
   }
 
@@ -162,11 +207,13 @@ function performSearch(params) {
   
   html += '</tbody></table>';
   
-  if (matches.length > config.maxResults) {
-    html += `<div class="empty-state">Showing first ${config.maxResults} of ${matches.length} results</div>`;
-  }
-  
   resultsBody.innerHTML = html;
+  if (matches.length > config.maxResults) {
+    const message = document.createElement('div');
+    message.className = 'empty-state';
+    message.textContent = datasetText('DatasetShowing', {LIMIT: config.maxResults, COUNT: matches.length});
+    resultsBody.appendChild(message);
+  }
 }
 
 // ========================================
@@ -240,10 +287,10 @@ function toggleJson() {
   
   if (content.classList.contains('open')) {
     content.classList.remove('open');
-    toggle.textContent = 'Show';
+    toggle.textContent = datasetText('Show');
   } else {
     content.classList.add('open');
-    toggle.textContent = 'Hide';
+    toggle.textContent = datasetText('Hide');
   }
 }
 
@@ -251,7 +298,7 @@ function toggleJson() {
 function renderResource(res) {
   // the publisher generated this narrative, and checks the html in the data file (NAME-data.js) the same way as
   // the html in a page, because nothing else sees what this script puts into the page
-  const narrativeHtml = res.text?.div || '<p>No narrative available</p>';
+  const narrativeHtml = res.text?.div || '';
   
   return `
     <div class="narrative">
@@ -260,8 +307,8 @@ function renderResource(res) {
     
     <div class="json-section">
       <div class="json-header" data-fhir-action="toggle-json">
-        <span class="json-title">Raw JSON</span>
-        <span class="json-toggle" id="jsonToggle">Show</span>
+        <span class="json-title"></span>
+        <span class="json-toggle" id="jsonToggle"></span>
       </div>
       <div class="json-content" id="jsonContent">
         <pre class="raw-json">${escapeHtml(JSON.stringify(res, null, 2))}</pre>
@@ -276,25 +323,28 @@ function loadResource() {
   const id = getIdParam();
 
   if (!id) {
-    content.innerHTML = '<div class="empty-state">No resource ID specified</div>';
+    datasetMessage(content, 'empty-state', 'DatasetNoId');
     return;
   }
 
   if (typeof DATA_SET === 'undefined') {
-    content.innerHTML = '<div class="error">Data not found. Make sure the data JS file is in the same folder.</div>';
+    datasetMessage(content, 'error', 'DatasetNoData');
     return;
   }
 
   const res = DATA_SET[id];
 
   if (!res) {
-    content.innerHTML = `<div class="empty-state">Resource "${escapeHtml(id)}" not found</div>`;
+    datasetMessage(content, 'empty-state', 'DatasetNotFound', {ID: id});
     return;
   }
 
   content.innerHTML = renderResource(res);
+  if (!res.text?.div) content.querySelector('.narrative').textContent = datasetText('DatasetNoNarrative');
+  content.querySelector('.json-title').textContent = datasetText('Raw', {FMT: 'JSON'});
+  content.querySelector('#jsonToggle').textContent = datasetText('Show');
 
   // Update page title
   const name = res.code?.coding?.[0]?.display || res.name || id;
-  document.title = `${name} - ${res.resourceType || 'Resource'} Details`;
+  document.title = datasetText('DatasetDetails', {NAME: name, TYPE: res.resourceType || datasetText('ResourceModel')});
 }

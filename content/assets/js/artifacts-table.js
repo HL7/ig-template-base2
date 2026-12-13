@@ -262,7 +262,13 @@ document.addEventListener('DOMContentLoaded', function(){
 
   function chipHtml(v){
     return '<span class="dt-filter-chip"><span>' + escapeHtml(v) + '</span>' +
-           '<button type="button" class="dt-filter-chip-remove" data-value="' + escapeHtml(v) + '" aria-label="Remove">×</button></span>';
+           '<button type="button" class="dt-filter-chip-remove" data-value="' + escapeHtml(v) + '">×</button></span>';
+  }
+
+  function labelFilterChips(root){
+    root.querySelectorAll('.dt-filter-chip-remove').forEach(function(button){
+      button.setAttribute('aria-label', labels.removeFilter || 'Remove filter');
+    });
   }
 
   // Plain multi-select popup (used for Type, dropped into filter cell)
@@ -282,6 +288,7 @@ document.addEventListener('DOMContentLoaded', function(){
           return '<label><input type="checkbox" value="' + escapeHtml(v) + '"' + (selected.indexOf(v) !== -1 ? ' checked' : '') + '/><span>' + escapeHtml(v) + '</span></label>';
         }).join('') +
       '</div>';
+    labelFilterChips(wrap);
     return wrap;
   }
 
@@ -304,6 +311,7 @@ document.addEventListener('DOMContentLoaded', function(){
           return '<label><input type="checkbox" value="' + escapeHtml(v) + '"' + (selectedCategories.indexOf(v) !== -1 ? ' checked' : '') + '/><span>' + escapeHtml(v) + '</span></label>';
         }).join('') +
       '</div>';
+    labelFilterChips(wrap);
     return wrap;
   }
 
@@ -364,6 +372,7 @@ document.addEventListener('DOMContentLoaded', function(){
     });
     // Re-render selected chips
     $popup.find('.dt-filter-selected').html(values.map(chipHtml).join(''));
+    $popup.each(function(){ labelFilterChips(this); });
     if (values.length) {
       $popup.find('.dt-filter-trigger').addClass('has-filter');
     } else {
@@ -376,6 +385,9 @@ document.addEventListener('DOMContentLoaded', function(){
 
   function buildConfig(grouping, view){
     var cfg = {
+      // DataTables renders language strings as HTML. The data file HTML-escapes every string
+      // before JSON serialization so translations remain text (AUTHOR-RULES.md rule 21).
+      language: block.tableLanguage || {},
       orderCellsTop: true,
       layout: {
         topStart: ['filterByCategory', 'headingsSelect'],

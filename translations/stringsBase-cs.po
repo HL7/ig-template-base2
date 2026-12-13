@@ -1,0 +1,718 @@
+# en -> cs
+msgid ""
+msgstr ""
+"Project-Id-Version: fhir2.base.template 1.1.1\n"
+"PO-Revision-Date: 2026-12-10 00:00+0100\n"
+"Last-Translator: Czech translation contributors\n"
+"Language-Team: Czech\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : (n >= 2 && n <= 4) ? 1 : 2;\n"
+
+#: NO_TRANS
+msgid "There is no translation page available for the current page, so it has been rendered in the default language"
+msgstr "Pro tuto stránku není k dispozici překlad, proto se zobrazuje ve výchozím jazyce."
+
+#: TRANS_HLP
+msgid "This page includes translations from the original source language in which the guide was authored.  Information on these translations and instructions on how to provide feedback on the translations can be found [here](translationinfo.html)."
+msgstr "Tato stránka obsahuje překlady z původního jazyka, ve kterém byla implementační příručka vytvořena. Informace o překladech a pokyny pro zasílání připomínek najdete [zde](translationinfo.html)."
+
+#: Experimental
+msgid "Experimental"
+msgstr "Experimentální"
+
+#: Swagger
+msgid "Raw OpenAPI-Swagger Definition file"
+msgstr "Zdrojový soubor definice OpenAPI/Swagger"
+
+#: Download
+msgid "Download"
+msgstr "Stáhnout"
+
+#: NoTestPlan
+msgid "No test plans are currently available for the %ARTIFACT%."
+msgstr "Pro artefakt %ARTIFACT% nejsou v současnosti k dispozici žádné testovací plány."
+
+#: NoTestScript
+msgid "No test scripts are currently available for the %ARTIFACT%."
+msgstr "Pro artefakt %ARTIFACT% nejsou v současnosti k dispozici žádné testovací skripty."
+
+#: ChangeHistory
+msgid "Change History"
+msgstr "Historie změn"
+
+#: HistoryOfChange
+msgid "History of changes for %ARTIFACT%."
+msgstr "Historie změn artefaktu %ARTIFACT%."
+
+#: CodeSystemValuesets
+msgid "This Code system is referenced in the definition of the following value sets:"
+msgstr "Na tento kódový systém odkazují definice následujících sad hodnot:"
+
+#: Contained
+msgid "Contained resources"
+msgstr "Vložené zdroje"
+
+#: FormalExtension
+msgid "Formal Views of Extension Content"
+msgstr "Formální zobrazení obsahu rozšíření"
+
+#: FormalProfile
+msgid "Formal Views of Profile Content"
+msgstr "Formální zobrazení obsahu profilu"
+
+#: FormalResource
+msgid "Formal Views of Resource Content"
+msgstr "Formální zobrazení obsahu zdroje"
+
+#: ReadingStructures
+msgid "Description Differentials, Snapshots, and other representations"
+msgstr "Popis diferenciálu, úplné definice (snapshot) a dalších reprezentací"
+
+#: ReadingTerminology
+msgid "Description of the above table(s)"
+msgstr "Popis výše uvedených tabulek"
+
+#: KeyElementsTable
+msgid "Key Elements Table"
+msgstr "Tabulka klíčových prvků"
+
+#: DifferentialTable
+msgid "Differential Table"
+msgstr "Tabulka diferenciálu"
+
+#: SnapshotTable
+msgid "Snapshot Table"
+msgstr "Tabulka úplné definice (snapshot)"
+
+#: PseudoXML
+msgid "Pseudo XML"
+msgstr "Pseudo XML"
+
+#: PseudoJSON
+msgid "Pseudo JSON"
+msgstr "Pseudo JSON"
+
+#: PseudoTTL
+msgid "Pseudo TTL"
+msgstr "Pseudo TTL"
+
+#: StatisticsReferences
+msgid "Statistics/References"
+msgstr "Statistiky a odkazy"
+
+#: AllTables
+msgid "All"
+msgstr "Vše"
+
+#: Derive
+msgid "This structure is derived from %ARTIFACT%"
+msgstr "Tato struktura je odvozena z %ARTIFACT%"
+
+#: KeyElementsView
+msgid "Key Elements View"
+msgstr "Zobrazení klíčových prvků"
+
+#: DifferentialView
+msgid "Differential View"
+msgstr "Zobrazení diferenciálu"
+
+#: SnapshotView
+msgid "Snapshot View"
+msgstr "Zobrazení úplné definice (snapshot)"
+
+#: XMLTemplate
+msgid "XML Template"
+msgstr "Šablona XML"
+
+#: JSONTemplate
+msgid "JSON Template"
+msgstr "Šablona JSON"
+
+#: TTLTemplate
+msgid "TTL Template"
+msgstr "Šablona TTL"
+
+#: OtherReps
+msgid "Other representations of profile:"
+msgstr "Další reprezentace profilu:"
+
+#: ResourceOtherReps
+msgid "Other representations of resource:"
+msgstr "Další reprezentace zdroje:"
+
+#: CSV
+msgid "CSV"
+msgstr "CSV"
+
+#: Excel
+msgid "Excel"
+msgstr "Excel"
+
+#: Schematron
+msgid "Schematron"
+msgstr "Schematron"
+
+#: Example
+msgid "Example"
+msgstr "Příklad"
+
+#: Examples
+msgid "Examples"
+msgstr "Příklady"
+
+#: Raw
+msgid "Raw %FMT%"
+msgstr "Zdrojový formát %FMT%"
+
+#: Abstract
+msgid "Abstract"
+msgstr "Abstraktní"
+
+#: DetailedDescriptions
+msgid "Detailed Descriptions"
+msgstr "Podrobné popisy"
+
+#: DefinitionsFor
+msgid "Definitions for the %MODEL%"
+msgstr "Definice pro %MODEL%"
+
+#: ExamplesForProfile
+msgid "Examples for the %ID% Profile."
+msgstr "Příklady pro profil %ID%."
+
+#: ExamplesForResource
+msgid "Examples for the %ID% Resource."
+msgstr "Příklady pro zdroj %ID%."
+
+#: NoExamples
+msgid "No examples are currently available for the %ID% Profile."
+msgstr "Pro profil %ID% nejsou v současnosti k dispozici žádné příklady."
+
+#: ResourceNoExamples
+msgid "No examples are currently available for the %ID% Resource"
+msgstr "Pro zdroj %ID% nejsou v současnosti k dispozici žádné příklady."
+
+#: FormatProfile
+msgid "%FMT% Profile"
+msgstr "Profil ve formátu %FMT%"
+
+#: FormatResource
+msgid "%FMT% Resource"
+msgstr "Zdroj ve formátu %FMT%"
+
+#: FormatRep
+msgid "%FMT% representation of the %ID% %TYPE%."
+msgstr "Reprezentace ve formátu %FMT% pro %ID% (%TYPE%)."
+
+#: Mappings
+msgid "Mappings"
+msgstr "Mapování"
+
+#: MappingsFor
+msgid "Mappings for the %ID% %TYPE%."
+msgstr "Mapování pro %ID% (%TYPE%)."
+
+#: ChangesIn
+msgid "Changes in the %ID% %TYPE%."
+msgstr "Změny v %ID% (%TYPE%)."
+
+#: Testing
+msgid "Testing"
+msgstr "Testování"
+
+#: TestPlans
+msgid "Test Plans"
+msgstr "Testovací plány"
+
+#: TestScripts
+msgid "Test Scripts"
+msgstr "Testovací skripty"
+
+#: Expansion
+msgid "Expansion"
+msgstr "Expanze"
+
+#: Content
+msgid "Content"
+msgstr "Obsah"
+
+#: XML
+msgid "XML"
+msgstr "XML"
+
+#: JSON
+msgid "JSON"
+msgstr "JSON"
+
+#: TTL
+msgid "TTL"
+msgstr "TTL"
+
+#: History
+msgid "History"
+msgstr "Historie"
+
+#: Extension
+msgid "Extension"
+msgstr "Rozšíření"
+
+#: LogicalModel
+msgid "Logical Model"
+msgstr "Logický model"
+
+#: ResourceModel
+msgid "Resource"
+msgstr "Zdroj"
+
+#: ResourceProfile
+msgid "Resource Profile"
+msgstr "Profil zdroje"
+
+#: DataTypeProfile
+msgid "Data Type Profile"
+msgstr "Profil datového typu"
+
+#: Links
+msgid "Links"
+msgstr "Odkazy"
+
+#: Notes
+msgid "Notes"
+msgstr "Poznámky"
+
+#: VisitFCP
+msgid "Visit the FHIR Community Process Specification Registry"
+msgstr "Přejít do registru specifikací FHIR Community Process"
+
+#: CountryFlag
+msgid "flag"
+msgstr "vlajka"
+
+#: PrevPage
+msgid "< prev"
+msgstr "< předchozí"
+
+#: NextPage
+msgid "next >"
+msgstr "další >"
+
+#: PageBottom
+msgid "bottom"
+msgstr "dolů"
+
+#: PageTop
+msgid "top"
+msgstr "nahoru"
+
+#: IGCopyright
+msgid "IG © %YEAR%"
+msgstr "Implementační příručka © %YEAR%"
+
+#: IGPackage
+msgid "Package %PKG% based on %FHIRVER%."
+msgstr "Balíček %PKG% vychází z %FHIRVER%."
+
+#: GeneratedDate
+msgid "Generated %DATE%"
+msgstr "Vygenerováno %DATE%"
+
+#: PageStandardsStatus
+msgid "Page standards status"
+msgstr "Stav standardizace stránky"
+
+#: StandardsStatus
+msgid "Standards Status"
+msgstr "Stav standardizace"
+
+#: FromNormative
+msgid "from v%NORMVER%"
+msgstr "od verze %NORMVER%"
+
+#: MaturityLevel
+msgid "Maturity Level"
+msgstr "Úroveň vyspělosti"
+
+#: OfficialURL
+msgid "Official URL"
+msgstr "Oficiální URL"
+
+#: CopyURL
+msgid "Click to copy URL"
+msgstr "Kliknutím zkopírujete URL"
+
+#: CopyVersioned
+msgid "Click to copy versioned URL"
+msgstr "Kliknutím zkopírujete URL s verzí"
+
+#: Version
+msgid "Version"
+msgstr "Verze"
+
+#: ResourceDate
+msgid "as of %RESDATE%"
+msgstr "k datu %RESDATE%"
+
+#: Responsible
+msgid "Responsible"
+msgstr "Odpovědná organizace nebo osoba"
+
+#: Realm
+msgid "Realm"
+msgstr "Oblast působnosti"
+
+#: ComputableName
+msgid "Computable Name"
+msgstr "Strojově zpracovatelný název"
+
+#: OtherIdentifiers
+msgid "Other Identifiers"
+msgstr "Další identifikátory"
+
+#: Keywords
+msgid "Keywords"
+msgstr "Klíčová slova"
+
+#: Usage
+msgid "Usage"
+msgstr "Použití"
+
+#: CopyrightLegal
+msgid "Copyright/Legal"
+msgstr "Autorská práva a právní informace"
+
+#: NarrativeContent
+msgid "Narrative Content"
+msgstr "Textový obsah"
+
+#: TableOfContents
+msgid "Table of Contents"
+msgstr "Obsah"
+
+#: QAReport
+msgid "QA Report"
+msgstr "QA Report"
+
+#: Actors
+msgid "Actors"
+msgstr "Aktéři"
+
+#: Diagram
+msgid "Diagram"
+msgstr "Diagram"
+
+#: Processes
+msgid "Processes"
+msgstr "Procesy"
+
+#: Instances
+msgid "Instances"
+msgstr "Instance"
+
+#: WorkInProgress
+msgid "The content in this section has not undergone work group review and may be significantly revised prior to the next ballot."
+msgstr "Obsah této části dosud nebyl posouzen pracovní skupinou a před dalším hlasováním může být podstatně upraven."
+
+#: Contents
+msgid "Contents"
+msgstr "Obsah"
+
+#: Globals
+msgid "Globals"
+msgstr "Globální nastavení"
+
+#: GlobalProfiles
+msgid "Global Profiles"
+msgstr "Globální profily"
+
+#: ArtifactsIntro
+msgid "This page provides a list of the FHIR artifacts defined as part of this implementation guide."
+msgstr "Tato stránka obsahuje seznam artefaktů FHIR definovaných v této implementační příručce."
+
+#: ArtifactsSummary
+msgid "Artifacts Summary"
+msgstr "Přehled artefaktů"
+
+#: ArtifactsTable
+msgid "Artifacts Table"
+msgstr "Tabulka artefaktů"
+
+#: Language
+msgid "Language"
+msgstr "Jazyk"
+
+#: UMLDiagram
+msgid "UML Diagram"
+msgstr "Diagram UML"
+
+#: Obligations
+msgid "Obligations"
+msgstr "Povinnosti"
+
+#: OpenEHR
+msgid "openEHR View"
+msgstr "Zobrazení openEHR"
+
+#: QuestionnaireTree
+msgid "Tree view"
+msgstr "Stromové zobrazení"
+
+#: QuestionnaireSample
+msgid "Sample Rendering"
+msgstr "Ukázkové zobrazení"
+
+#: QuestionnaireLogic
+msgid "Form Logic"
+msgstr "Logika formuláře"
+
+#: QuestionnaireResponses
+msgid "Sample completed form"
+msgstr "Ukázkový vyplněný formulář"
+
+#: TestQuestionnaire
+msgid "Test this Questionnaire"
+msgstr "Vyzkoušet tento dotazník"
+
+#: ResponsesQuestionnaire
+msgid "Responses for this Questionnaire"
+msgstr "Odpovědi na tento dotazník"
+
+#: NoQuestionnaireResponses
+msgid "There are currently no QuestionnaireResponse instances for this Questionnaire defined in this IG."
+msgstr "V této implementační příručce nejsou pro tento dotazník definovány žádné instance QuestionnaireResponse."
+
+#: ADL
+msgid "ADL"
+msgstr "ADL"
+
+#: Structure
+msgid "Structure"
+msgstr "Struktura"
+
+#: SearchParameters
+msgid "Search Parameters"
+msgstr "Vyhledávací parametry"
+
+#: HighlightChanges
+msgid "Highlight text changes?"
+msgstr "Zvýraznit změny textu?"
+
+#: HighlightChangesHelp
+msgid "Enable this to see changes since the last official release"
+msgstr "Zapnutím zobrazíte změny od posledního oficiálního vydání"
+
+#: NewContent
+msgid "New Content"
+msgstr "Nový obsah"
+
+#: ModifiedContent
+msgid "Modified Content"
+msgstr "Změněný obsah"
+
+#: TermParameters
+msgid "Terminology Parameters"
+msgstr "Terminologické parametry"
+
+#: ModelOf
+msgid "Instance of logical model"
+msgstr "Instance logického modelu"
+
+#: ArtifactsTableIntro
+msgid "This page provides a tabular view of the FHIR artifacts defined as part of this implementation guide."
+msgstr "Tato stránka obsahuje tabulkový přehled artefaktů FHIR definovaných v této implementační příručce."
+
+#: Grouping
+msgid "Grouping"
+msgstr "Skupina"
+
+#: Title
+msgctxt "Title"
+msgid "Title"
+msgstr "Název"
+
+#: Id
+msgid "Id"
+msgstr "Id"
+
+#: Type
+msgid "Type"
+msgstr "Typ"
+
+#: Description
+msgid "Description"
+msgstr "Popis"
+
+#: Search
+msgid "Search"
+msgstr "Hledat"
+
+#: Category
+msgid "Category"
+msgstr "Kategorie"
+
+#: UseGrouping
+msgid "Use grouping"
+msgstr "Seskupit"
+
+#: ClearAll
+msgid "Clear all"
+msgstr "Vymazat vše"
+
+#: CurrentBuild
+msgid "Current Build"
+msgstr "Průběžné sestavení"
+
+#: CISearchMsg
+msgid "Note: this search searches the current build of @@@.  This page only exists for the CI build - published versions will use a different search page."
+msgstr "Poznámka: Toto vyhledávání prohledává průběžné sestavení @@@. Tato stránka je dostupná pouze v průběžném sestavení (CI); publikované verze používají jinou stránku vyhledávání."
+
+#: Specification
+msgid "Specification"
+msgstr "Specifikace"
+
+#: LinkToThisSection
+msgid "Link to this section"
+msgstr "Odkaz na tuto část"
+
+#: Headings
+msgid "Headings"
+msgstr "Nadpisy"
+
+#: HeadingsFull
+msgid "Full"
+msgstr "Úplné"
+
+#: HeadingsTitle
+msgctxt "HeadingsTitle"
+msgid "Title"
+msgstr "Pouze název"
+
+#: HeadingsNone
+msgid "None"
+msgstr "Žádné"
+
+#: Accessible
+msgid "Accessible mode"
+msgstr "Režim usnadněného přístupu"
+
+#: AccessibleHelp
+msgid "Enable accessible display mode"
+msgstr "Zapnout režim zobrazení pro snadnější přístup"
+
+#: TitleFilter
+msgid "Title filter"
+msgstr "Filtr názvu"
+
+#: IdFilter
+msgid "Id filter"
+msgstr "Filtr identifikátoru"
+
+#: DescriptionFilter
+msgid "Description filter"
+msgstr "Filtr popisu"
+
+#: RemoveFilter
+msgid "Remove filter"
+msgstr "Odebrat filtr"
+
+#: VisitHL7
+msgid "Visit the HL7 website"
+msgstr "Přejít na web HL7"
+
+#: TableEmpty
+msgid "No data available in table"
+msgstr "V tabulce nejsou žádná data"
+
+#: TableInfo
+msgid "Showing _START_ to _END_ of _TOTAL_ entries"
+msgstr "Zobrazeny záznamy _START_ až _END_ z celkem _TOTAL_"
+
+#: TableInfoEmpty
+msgid "Showing 0 to 0 of 0 entries"
+msgstr "Zobrazeno 0 záznamů"
+
+#: TableInfoFiltered
+msgid "(filtered from _MAX_ total entries)"
+msgstr "(filtrováno z celkem _MAX_ záznamů)"
+
+#: TableLengthMenu
+msgid "_MENU_ entries per page"
+msgstr "_MENU_ záznamů na stránku"
+
+#: TableZeroRecords
+msgid "No matching records found"
+msgstr "Nebyly nalezeny žádné odpovídající záznamy"
+
+#: TableFirst
+msgid "First"
+msgstr "První"
+
+#: TableLast
+msgid "Last"
+msgstr "Poslední"
+
+#: TableNext
+msgid "Next"
+msgstr "Další"
+
+#: TablePrevious
+msgid "Previous"
+msgstr "Předchozí"
+
+#: TableSort
+msgid "Activate to sort"
+msgstr "Aktivovat řazení"
+
+#: TableSortReverse
+msgid "Activate to invert sorting"
+msgstr "Obrátit řazení"
+
+#: TableSortRemove
+msgid "Activate to remove sorting"
+msgstr "Zrušit řazení"
+
+#: DatasetIndexNotLoaded
+msgid "Index not loaded"
+msgstr "Index není načten"
+
+#: DatasetFound
+msgid "(%COUNT% found)"
+msgstr "(nalezeno: %COUNT%)"
+
+#: DatasetNoMatches
+msgid "No content found matching your criteria"
+msgstr "Nebyl nalezen žádný obsah odpovídající zadaným kritériím"
+
+#: DatasetShowing
+msgid "Showing first %LIMIT% of %COUNT% results"
+msgstr "Zobrazeno prvních %LIMIT% z celkem %COUNT% výsledků"
+
+#: Show
+msgid "Show"
+msgstr "Zobrazit"
+
+#: Hide
+msgid "Hide"
+msgstr "Skrýt"
+
+#: DatasetNoNarrative
+msgid "No narrative available"
+msgstr "Textový obsah není k dispozici"
+
+#: DatasetNoId
+msgid "No resource ID specified"
+msgstr "Není zadán identifikátor zdroje"
+
+#: DatasetNoData
+msgid "Data not found. Make sure the data JS file is in the same folder."
+msgstr "Data nebyla nalezena. Ověřte, že datový soubor JS je ve stejné složce."
+
+#: DatasetNotFound
+msgid "Resource \"%ID%\" not found"
+msgstr "Zdroj „%ID%“ nebyl nalezen"
+
+#: DatasetDetails
+msgid "%NAME% - %TYPE% Details"
+msgstr "%NAME% – podrobnosti (%TYPE%)"

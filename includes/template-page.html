@@ -9,6 +9,9 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <div class="col-12">
   <!--ReleaseHeader--><p id="publish-box">Publish Box goes here</p><!--EndReleaseHeader-->
   <h2>{{site.data.pages[localPage].titlelang[include.lang] | escape_once}}</h2>
+  {% comment %}These pages generate their interface for the selected language without a translated source file.{% endcomment %}
+  {% assign languageGeneratedPages = 'artifacts.html,toc.html' | split: ',' %}
+  {% unless languageGeneratedPages contains localPage %}
   {% if site.data.languages.defLang != include.lang %}
   <p style="border:var(--translation-box-border);background-color:var(--translation-background-color);padding: 5px 5px 5px 5px;">
   {% if site.data.pages[localPage].translated[include.lang] %}
@@ -18,6 +21,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   {% endif %}
   </p>
   {% endif %}
+  {% endunless %}
   {% if localPage == 'index.html' %}
   {% include fragment-igTable.html lang=include.lang %}
   {% endif %}

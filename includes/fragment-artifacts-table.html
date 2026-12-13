@@ -2,19 +2,18 @@
   DataTables-based equivalent of artifacts.xml.
   Drop {% include fragment-artifacts-table.html %} into a page (e.g. artifacts-table.md) — one such page per language folder.
   This include is markup only:
-    - labels come from site.data.stringsBase[include.lang]; include.lang is inherited from the page template
-      ({% include template-page-md.html lang='xx' %});
+    - labels come from site.data.stringsBase[lang]; lang is read from the language folder in page.path;
     - styling lives in assets/css/artifacts-table.css;
     - the per-language row data is rendered by Jekyll into assets/js/artifacts-table-data.js;
     - the behaviour (DataTables setup, filters, persisted view) lives in assets/js/artifacts-table.js.
 {% endcomment %}
 {% assign lang = page.path | split: "/" | first %}
-{%- assign groupingLabel = site.data.stringsBase[include.lang]['Grouping']    | default: 'Grouping' | escape_once -%}
-{%- assign titleLabel    = site.data.stringsBase[include.lang]['Title']       | default: 'Title' | escape_once -%}
-{%- assign idLabel       = site.data.stringsBase[include.lang]['Id']          | default: 'Id' | escape_once -%}
-{%- assign typeLabel     = site.data.stringsBase[include.lang]['Type']        | default: 'Type' | escape_once -%}
-{%- assign descLabel     = site.data.stringsBase[include.lang]['Description'] | default: 'Description' | escape_once -%}
-{%- assign searchVerb    = site.data.stringsBase[include.lang]['Search']      | default: 'Search' | escape_once -%}
+{%- assign groupingLabel = site.data.stringsBase[lang]['Grouping']    | default: 'Grouping' | escape_once -%}
+{%- assign titleLabel    = site.data.stringsBase[lang]['Title']       | default: 'Title' | escape_once -%}
+{%- assign idLabel       = site.data.stringsBase[lang]['Id']          | default: 'Id' | escape_once -%}
+{%- assign typeLabel     = site.data.stringsBase[lang]['Type']        | default: 'Type' | escape_once -%}
+{%- assign descLabel     = site.data.stringsBase[lang]['Description'] | default: 'Description' | escape_once -%}
+{%- assign searchVerb    = site.data.stringsBase[lang]['Search']      | default: 'Search' | escape_once -%}
 
 <link rel="stylesheet" href="assets/css/dataTables.min.css"/>
 <link rel="stylesheet" href="assets/css/dataTables.rowGroup.min.css"/>
@@ -63,10 +62,10 @@
       <tr class="filters">
         <th></th>
         <th></th>
-        <th><input aria-label="Title Filter" type="text" data-col="n" placeholder="{{ searchVerb | escape_once }} {{ titleLabel | downcase | escape_once }}"/></th>
-        <th><input aria-label="Id Filter" type="text" data-col="i" placeholder="{{ searchVerb | escape_once }} {{ idLabel | downcase | escape_once }}"/></th>
+        <th><input aria-label="{{site.data.stringsBase[lang]['TitleFilter'] | default: 'Title filter' | escape_once}}" type="text" data-col="n" placeholder="{{ searchVerb | escape_once }} {{ titleLabel | downcase | escape_once }}"/></th>
+        <th><input aria-label="{{site.data.stringsBase[lang]['IdFilter'] | default: 'Id filter' | escape_once}}" type="text" data-col="i" placeholder="{{ searchVerb | escape_once }} {{ idLabel | downcase | escape_once }}"/></th>
         <th id="filterCellType"></th>
-        <th><input aria-label="Description Filter" type="text" data-col="d" placeholder="{{ searchVerb | escape_once }} {{ descLabel | downcase | escape_once }}"/></th>
+        <th><input aria-label="{{site.data.stringsBase[lang]['DescriptionFilter'] | default: 'Description filter' | escape_once}}" type="text" data-col="d" placeholder="{{ searchVerb | escape_once }} {{ descLabel | downcase | escape_once }}"/></th>
       </tr>
     </thead>
   </table>

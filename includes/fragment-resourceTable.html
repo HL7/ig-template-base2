@@ -29,7 +29,7 @@
 {% endfor %}
 {% if foundRes == false %}
 {% if jurisdiction.flag %}
-  <img alt="{{jurisdiction.name | escape}} flag" src="assets/images/{{jurisdiction.flag | escape}}.svg" height="16" title="{{jurisdiction.name | escape}}"/>
+  <img alt="{{jurisdiction.name | escape}} {{site.data.stringsBase[include.lang]['CountryFlag'] | escape_once}}" src="assets/images/{{jurisdiction.flag | escape}}.svg" height="16" title="{{jurisdiction.name | escape}}"/>
 {% elsif jurisdiction.code %}
   <span title="{{jurisdiction.name | escape}}">{{jurisdiction.code | escape}}</span>
 {% else %}
